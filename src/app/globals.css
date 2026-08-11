@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a050e;
+  --foreground: #fdfafb;
+  --primary-glow: radial-gradient(circle at center, rgba(219, 39, 119, 0.12) 0%, rgba(124, 58, 237, 0.08) 40%, rgba(0, 0, 0, 0) 70%);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--primary-glow);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Custom Glassmorphism Utility */
+.glass-card {
+  background: rgba(15, 10, 25, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(219, 39, 119, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+
+.glass-input {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
+  transition: all 0.2s ease;
+}
+
+.glass-input:focus {
+  outline: none;
+  border-color: rgba(219, 39, 119, 0.5);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 0 10px rgba(219, 39, 119, 0.2);
+}
+
+/* Text glow style */
+.text-glow {
+  text-shadow: 0 0 12px rgba(219, 39, 119, 0.6);
+}
+
+/* Hide default calendar icon in input type date */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  cursor: pointer;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(219, 39, 119, 0.3);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(219, 39, 119, 0.6);
+}
