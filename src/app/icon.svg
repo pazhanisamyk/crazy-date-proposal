@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1a0b24" />
+      <stop offset="100%" stop-color="#0a050e" />
+    </linearGradient>
+    <linearGradient id="heartGrad" x1="12" y1="14" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ec4899" />
+      <stop offset="55%" stop-color="#f43f5e" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bgGrad)" />
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="#ec4899" stroke-opacity="0.35" stroke-width="2" />
+  <path
+    d="M32 51.5C32 51.5 11.5 38.6 11.5 24.8C11.5 18.2 16.7 13 23.2 13C27.1 13 30.4 14.9 32 17.8C33.6 14.9 36.9 13 40.8 13C47.3 13 52.5 18.2 52.5 24.8C52.5 38.6 32 51.5 32 51.5Z"
+    fill="url(#heartGrad)"
+  />
+  <path d="M47 13L48.3 16.2L51.5 17.5L48.3 18.8L47 22L45.7 18.8L42.5 17.5L45.7 16.2L47 13Z" fill="#fbcfe8" />
+</svg>

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useSyncExternalStore } from 'react';
 import { motion } from 'framer-motion';
 
 type Heart = {
@@ -11,24 +11,24 @@ type Heart = {
   duration: number;
 };
 
-export default function FloatingHearts() {
-  const [hearts, setHearts] = useState<Heart[]>([]);
+const HEARTS: Heart[] = Array.from({ length: 18 }, (_, i) => ({
+  id: i,
+  x: ((i * 37 + 13) % 96) + 2,
+  size: ((i * 11) % 20) + 12,
+  delay: ((i * 7) % 10) * 0.4,
+  duration: ((i * 5) % 9) + 6,
+}));
 
-  useEffect(() => {
-    // Generate heart parameters on mount to prevent SSR hydration mismatch
-    const generated = Array.from({ length: 18 }, (_, i) => ({
-      id: i,
-      x: Math.random() * 100,
-      size: Math.random() * 22 + 12,
-      delay: Math.random() * 4,
-      duration: Math.random() * 9 + 6,
-    }));
-    setHearts(generated);
-  }, []);
+const emptySubscribe = () => () => {};
+
+export default function FloatingHearts() {
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
+
+  if (!mounted) return null;
 
   return (
     <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-      {hearts.map((heart) => (
+      {HEARTS.map((heart) => (
         <motion.div
           key={heart.id}
           className="absolute bottom-[-50px] text-pink-500/15 select-none"

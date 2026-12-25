@@ -2,16 +2,17 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import { SiteConfig } from '@/types/dating';
 import Confetti from './Confetti';
 
 type YesConfirmationProps = {
+  config: SiteConfig['yesConfirmation'];
   onNext: () => void;
 };
 
-export default function YesConfirmation({ onNext }: YesConfirmationProps) {
+export default function YesConfirmation({ config, onNext }: YesConfirmationProps) {
   return (
     <div className="flex flex-col items-center justify-center text-center p-4 md:p-8 min-h-[380px]">
-      {/* Fires confetti on mount */}
       <Confetti />
 
       <motion.div
@@ -20,7 +21,7 @@ export default function YesConfirmation({ onNext }: YesConfirmationProps) {
         transition={{ type: 'spring', stiffness: 220, damping: 14 }}
         className="text-7xl md:text-8xl mb-6 select-none"
       >
-        😳❤️🎉
+        {config.emoji}
       </motion.div>
 
       <motion.h2
@@ -29,7 +30,7 @@ export default function YesConfirmation({ onNext }: YesConfirmationProps) {
         transition={{ delay: 0.2 }}
         className="text-3xl md:text-4xl font-black text-white text-glow mb-4 select-none"
       >
-        Wait... you actually said YES??
+        {config.headline}
       </motion.h2>
 
       <motion.p
@@ -38,7 +39,7 @@ export default function YesConfirmation({ onNext }: YesConfirmationProps) {
         transition={{ delay: 0.4 }}
         className="text-zinc-400 text-sm md:text-base mb-10 select-none max-w-sm italic leading-relaxed"
       >
-        "I was so ready for you to say no 😭, now I actually have to step up and make this happen!"
+        {config.quote}
       </motion.p>
 
       <motion.button
@@ -50,7 +51,7 @@ export default function YesConfirmation({ onNext }: YesConfirmationProps) {
         onClick={onNext}
         className="px-8 py-3.5 bg-gradient-to-r from-pink-500 via-rose-500 to-purple-500 hover:opacity-95 text-white font-extrabold rounded-full tracking-wide transition-all z-20 cursor-pointer shadow-lg"
       >
-        OKAY, LET'S PLAN IT! 👀
+        {config.buttonText}
       </motion.button>
     </div>
   );

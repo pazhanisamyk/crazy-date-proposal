@@ -1,9 +1,9 @@
 'use client';
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
 
-const NO_TEXTS = [
+const DEFAULT_NO_TEXTS = [
   'No 😭',
   'Are you sure? 🤔',
   'Think again! 😳',
@@ -15,68 +15,68 @@ const NO_TEXTS = [
   "You can't escape love ❤️",
 ];
 
-export default function NoButton() {
+type NoButtonProps = {
+  texts?: string[];
+};
+
+export default function NoButton({ texts }: NoButtonProps) {
+  const noTexts = texts && texts.length > 0 ? texts : DEFAULT_NO_TEXTS;
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const positionRef = useRef({ x: 0, y: 0 });
   const [textIndex, setTextIndex] = useState(0);
-  
+
   const buttonRef = useRef<HTMLButtonElement>(null);
   const isEvadingRef = useRef(false);
 
-  // Sync state and ref to avoid stale event listener closures during rapid mousemove ticks
-  const updatePosition = (newPos: { x: number; y: number }) => {
+  const updatePosition = useCallback((newPos: { x: number; y: number }) => {
     positionRef.current = newPos;
     setPosition(newPos);
-  };
+  }, []);
 
-  const triggerEvasion = (mouseX?: number, mouseY?: number) => {
+  const triggerEvasion = useCallback(() => {
     if (isEvadingRef.current || !buttonRef.current) return;
 
-    // Find the parent glass card to keep the button fully inside
     const cardElement = buttonRef.current.closest('.glass-card');
     if (!cardElement) return;
 
     isEvadingRef.current = true;
     setTimeout(() => {
       isEvadingRef.current = false;
-    }, 320); // Cooldown to let the spring animation settle smoothly
+    }, 320);
 
     const cardRect = cardElement.getBoundingClientRect();
     const btnRect = buttonRef.current.getBoundingClientRect();
 
-    // Get the base position of the button relative to the viewport (where x:0, y:0 is)
-    // We use positionRef.current to get the actual active translation without stale closure issues!
     const baseLeft = btnRect.left - positionRef.current.x;
     const baseTop = btnRect.top - positionRef.current.y;
 
-    // Define safe padding inside the card container to prevent borders clipping
-    const padding = 28;
+    const padding = 24;
+    const rawMinX = cardRect.left + padding - baseLeft;
+    const rawMaxX = cardRect.right - padding - btnRect.width - baseLeft;
+    const rawMinY = cardRect.top + padding - baseTop;
+    const rawMaxY = cardRect.bottom - padding - btnRect.height - baseTop;
 
-    // Calculate boundary offsets for translation relative to base position
-    const minX = cardRect.left + padding - baseLeft;
-    const maxX = cardRect.right - padding - btnRect.width - baseLeft;
-    const minY = cardRect.top + padding - baseTop;
-    const maxY = cardRect.bottom - padding - btnRect.height - baseTop;
+    const minX = Math.min(rawMinX, rawMaxX);
+    const maxX = Math.max(rawMinX, rawMaxX);
+    const minY = Math.min(rawMinY, rawMaxY);
+    const maxY = Math.max(rawMinY, rawMaxY);
 
-    // Get all other buttons in the card to avoid overlapping with them
     const otherButtons = Array.from(cardElement.querySelectorAll('button')).filter(
       (btn) => btn !== buttonRef.current
     );
     const otherRects = otherButtons.map((btn) => btn.getBoundingClientRect());
-    const buffer = 16; // 16px safety buffer around other buttons
+    const buffer = 16;
 
     let targetX = positionRef.current.x;
     let targetY = positionRef.current.y;
     let attempts = 0;
 
-    // Select a random position that stays completely within card borders,
-    // is at least 70px away from the current location, and doesn't overlap other buttons
     while (attempts < 50) {
       const tempX = Math.random() * (maxX - minX) + minX;
       const tempY = Math.random() * (maxY - minY) + minY;
 
       const delta = Math.hypot(tempX - positionRef.current.x, tempY - positionRef.current.y);
-      
+
       const tempLeft = baseLeft + tempX;
       const tempRight = tempLeft + btnRect.width;
       const tempTop = baseTop + tempY;
@@ -91,7 +91,7 @@ export default function NoButton() {
         );
       });
 
-      if ((delta > 70 && !overlaps) || attempts === 49) {
+      if ((delta > 60 && !overlaps) || attempts === 49) {
         targetX = tempX;
         targetY = tempY;
         break;
@@ -100,8 +100,8 @@ export default function NoButton() {
     }
 
     updatePosition({ x: targetX, y: targetY });
-    setTextIndex((prev) => (prev + 1) % NO_TEXTS.length);
-  };
+    setTextIndex((prev) => (prev + 1) % noTexts.length);
+  }, [noTexts.length, updatePosition]);
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -113,23 +113,23 @@ export default function NoButton() {
 
       const distance = Math.hypot(e.clientX - btnCenterX, e.clientY - btnCenterY);
 
-      // Trigger evasion when cursor gets within 85px of button center
       if (distance < 85) {
-        triggerEvasion(e.clientX, e.clientY);
+        triggerEvasion();
       }
     };
 
     window.addEventListener('mousemove', handleMouseMove);
     return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []); // Empty dependency array as we read position from positionRef.current
+  }, [triggerEvasion]);
 
   return (
     <motion.button
       ref={buttonRef}
+      type="button"
       className="px-6 py-3 min-w-[140px] text-sm md:text-base font-semibold bg-zinc-900/60 hover:bg-zinc-800/80 text-zinc-300 rounded-full border border-white/10 backdrop-blur-md shadow-lg select-none touch-none relative z-10 cursor-default"
       animate={{ x: position.x, y: position.y }}
       transition={{ type: 'spring', stiffness: 220, damping: 22 }}
-      onMouseEnter={(e) => triggerEvasion(e.clientX, e.clientY)}
+      onMouseEnter={() => triggerEvasion()}
       onTouchStart={(e) => {
         e.preventDefault();
         triggerEvasion();
@@ -139,7 +139,7 @@ export default function NoButton() {
         triggerEvasion();
       }}
     >
-      {NO_TEXTS[textIndex]}
+      {noTexts[textIndex % noTexts.length]}
     </motion.button>
   );
 }
