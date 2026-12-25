@@ -12,7 +12,6 @@ export const AVAILABLE_ASSET_IMAGES: string[] = [
   '/assets/burger.jpg',
   '/assets/momos.jpeg',
   '/assets/movie.jpg',
-  '/assets/movie1.jpg',
   '/assets/long_drive.jpg',
   '/assets/beach_walk.jpg',
   '/assets/surprise_me.jpg',

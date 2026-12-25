@@ -3,10 +3,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Check, ArrowLeft, Shuffle } from 'lucide-react';
-import { SiteConfig, VibeOption } from '@/types/dating';
-import { DEFAULT_VIBE_OPTIONS } from '@/lib/defaultSiteConfig';
-
-export const VIBE_OPTIONS: VibeOption[] = DEFAULT_VIBE_OPTIONS;
+import { SiteConfig } from '@/types/dating';
 
 type VibeSelectorProps = {
   config: SiteConfig['vibeSelector'];

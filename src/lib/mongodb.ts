@@ -23,7 +23,7 @@ function isPlaceholderUri(uri: string): boolean {
   );
 }
 
-export function getDatabaseName(uri?: string): string {
+function getDatabaseName(uri?: string): string {
   const envDb = process.env.MONGODB_DB?.trim();
   if (envDb) return envDb;
 
@@ -40,7 +40,7 @@ export function getDatabaseName(uri?: string): string {
   return 'crazy_date_proposal';
 }
 
-export async function getMongoClient(): Promise<MongoClient> {
+async function getMongoClient(): Promise<MongoClient> {
   const uri = process.env.MONGODB_URI?.trim() || '';
   if (isPlaceholderUri(uri)) {
     throw new Error('MONGODB_URI is not configured in .env (still using placeholder or empty value).');

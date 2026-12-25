@@ -31,7 +31,6 @@ export default function SealDateScreen({
   const [stepIndex, setStepIndex] = useState(0);
 
   const rafRef = useRef<number | null>(null);
-  const holdStartRef = useRef<number>(0);
   const pointerDownTimeRef = useRef<number>(0);
   const autoFillingRef = useRef(false);
   const submittedRef = useRef(false);
@@ -82,7 +81,6 @@ export default function SealDateScreen({
     (startProgress: number, durationMs: number) => {
       stopAnimation();
       const startTime = performance.now();
-      holdStartRef.current = startTime;
 
       const tick = (now: number) => {
         const elapsed = now - startTime;
