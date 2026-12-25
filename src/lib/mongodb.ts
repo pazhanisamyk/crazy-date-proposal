@@ -37,7 +37,7 @@ function getDatabaseName(uri?: string): string {
       // ignore parse fallback
     }
   }
-  return 'crazy_date_proposal';
+  return 'app_database';
 }
 
 async function getMongoClient(): Promise<MongoClient> {
